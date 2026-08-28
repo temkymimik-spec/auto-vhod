@@ -1,0 +1,9 @@
+services:
+  code-forwarder-bot:
+    build: .
+    container_name: code-forwarder-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - .:/app
